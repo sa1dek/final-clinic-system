@@ -1,9 +1,11 @@
 [services.web]
 root = "./"
+framework = "vite"
 
 [services.api]
 root = "backend/"
 entrypoint = "app.main:app"
+framework = "fastapi"
 
 [[rewrites]]
 source = "/api/(.*)"
