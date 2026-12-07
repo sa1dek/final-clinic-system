@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 import uuid
 from pathlib import Path
-from app.config.storage import UPLOADS_DIR
+from app.config.storage import build_upload_path, save_upload
 from app.database.session import get_db
 from app.models.user import User
 from app.api.deps import get_current_user
@@ -49,13 +49,11 @@ async def upload_avatar(
     if not signature(image_bytes):
         raise HTTPException(status_code=400, detail="Image contents do not match the selected format")
 
-    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
-    unique_filename = f"avatar_{uuid.uuid4()}.{file_extension}"
-    file_location = UPLOADS_DIR / unique_filename
-    file_location.write_bytes(image_bytes)
-
-    # Save URL in DB
-    current_user.avatar_url = f"/uploads/{unique_filename}"
+    if current_user.tenant_id is None:
+        raise HTTPException(status_code=400, detail="A clinic account is required to store an avatar")
+    unique_filename = f"avatar_{uuid.uuid4()}{file_extension}"
+    upload_path = build_upload_path(current_user.tenant_id, unique_filename)
+    current_user.avatar_url = await save_upload(upload_path, image_bytes, file.content_type)
     await db.commit()
     await db.refresh(current_user)
 

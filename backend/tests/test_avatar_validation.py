@@ -7,8 +7,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from starlette.datastructures import Headers, UploadFile
-from app.main import UPLOADS_DIR as SERVED_UPLOADS_DIR
-from app.api.v1.users import UPLOADS_DIR as SAVED_UPLOADS_DIR
+from app.config.storage import UPLOADS_DIR as SERVED_UPLOADS_DIR
+from app.config.storage import UPLOADS_DIR as SAVED_UPLOADS_DIR
 from app.api.v1.users import validated_image_extension, upload_avatar
 
 
@@ -57,11 +57,13 @@ class AvatarValidationTests(unittest.TestCase):
             file=BytesIO(image_data),
             headers=Headers({"content-type": "image/jpeg"}),
         )
-        with TemporaryDirectory() as directory, patch("app.api.v1.users.UPLOADS_DIR", Path(directory)):
+        tenant_id = __import__("uuid").uuid4()
+        user.tenant_id = tenant_id
+        with TemporaryDirectory() as directory, patch("app.config.storage.UPLOADS_DIR", Path(directory)):
             asyncio.run(upload_avatar(upload, database, user))
             self.assertTrue(database.committed)
-            self.assertTrue(user.avatar_url.startswith("/uploads/avatar_"))
-            saved_path = Path(directory) / user.avatar_url.rsplit("/", 1)[1]
+            self.assertTrue(user.avatar_url.startswith(f"/uploads/{tenant_id}/avatar_"))
+            saved_path = Path(directory) / user.avatar_url.removeprefix("/uploads/")
             self.assertEqual(saved_path.read_bytes(), image_data)
 
 

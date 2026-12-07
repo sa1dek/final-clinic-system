@@ -1,11 +1,15 @@
-from fastapi.staticfiles import StaticFiles
-from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Depends, HTTPException
+from fastapi.responses import JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from app.config.settings import settings
-from app.config.storage import UPLOADS_DIR
+from app.config.storage import read_upload
 from app.database.session import engine
-from sqlalchemy import text
+from app.database.session import get_db
+from app.api.deps import get_current_user
+from app.models.radiology import Radiology
+from app.models.user import User
+from sqlalchemy import text, select
+from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1 import (
     auth,
     patients,
@@ -23,14 +27,11 @@ from app.api.v1 import (
     audit_logs,
 )
 
-UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
-
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     openapi_url="/api/v1/openapi.json",
 )
-app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
 # Set up CORS (Allows the React frontend to talk to the backend)
 app.add_middleware(
     CORSMiddleware,
@@ -55,6 +56,48 @@ app.include_router(reports.router, prefix="/api/v1/reports", tags=["Reports"])
 app.include_router(tenants.router, prefix="/api/v1/tenants", tags=["Tenants"])
 app.include_router(users.router, prefix="/api/v1/users", tags=["Users"])
 app.include_router(audit_logs.router, prefix="/api/v1/audit-logs", tags=["Audit Logs"])
+
+
+@app.get("/uploads/{pathname:path}", include_in_schema=False)
+async def get_upload(
+    pathname: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Serve private clinic uploads only to their owning tenant."""
+    if current_user.tenant_id is None:
+        raise HTTPException(status_code=404, detail="File not found")
+
+    safe_path = pathname.replace("\\", "/").lstrip("/")
+    if not safe_path or any(segment in {".", ".."} for segment in safe_path.split("/")):
+        raise HTTPException(status_code=404, detail="File not found")
+    requested_url = f"/uploads/{safe_path}"
+    first_segment = safe_path.split("/", 1)[0]
+    tenant_scoped_path = first_segment == str(current_user.tenant_id)
+
+    if not tenant_scoped_path:
+        radiology_record = await db.scalar(
+            select(Radiology.id).where(
+                Radiology.image_url == requested_url,
+                Radiology.tenant_id == current_user.tenant_id,
+            )
+        )
+        avatar_record = await db.scalar(
+            select(User.id).where(
+                User.avatar_url == requested_url,
+                User.tenant_id == current_user.tenant_id,
+            )
+        )
+        if radiology_record is None and avatar_record is None:
+            raise HTTPException(status_code=404, detail="File not found")
+
+    try:
+        content, media_type = await read_upload(safe_path)
+    except (FileNotFoundError, ValueError):
+        raise HTTPException(status_code=404, detail="File not found") from None
+
+    headers = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}
+    return Response(content, media_type=media_type, headers=headers)
 
 
 @app.get("/")

@@ -5,6 +5,7 @@ import { BodyPart, XrayType } from '../../types';
 import { translations } from '../../locales/i18n';
 import apiClient from '../../api/client';
 import './ImagingVaultView.css';
+import { AuthenticatedImage } from '../common/AuthenticatedImage';
 
 interface ImagingPatient {
   id: string;
@@ -169,7 +170,7 @@ export const ImagingVaultView: React.FC = () => {
                 aria-label={isArabic ? `عرض أشعة ${item.body_part}` : `View ${item.body_part} imaging`}
               >
                 {item.image_url ? (
-                  <img src={item.image_url} alt={item.findings || (isArabic ? 'صورة أشعة' : 'Radiology image')} width="640" height="360" loading="lazy" />
+                  <AuthenticatedImage src={item.image_url} alt={item.findings || (isArabic ? 'صورة أشعة' : 'Radiology image')} width="640" height="360" loading="lazy" />
                 ) : <Film className="iv-film-icon" aria-hidden="true" />}
                 <span className="iv-type-badge">
                   {item.imaging_type.toUpperCase()}
@@ -218,7 +219,7 @@ export const ImagingVaultView: React.FC = () => {
               <X size={20} aria-hidden="true" />
             </button>
             <div className="iv-preview-image">
-                {selectedXrayForView.image_url && <img src={selectedXrayForView.image_url} alt={selectedXrayForView.findings || (isArabic ? 'صورة الأشعة كاملة' : 'Full imaging preview')} width="1200" height="900" />}
+                {selectedXrayForView.image_url && <AuthenticatedImage src={selectedXrayForView.image_url} alt={selectedXrayForView.findings || (isArabic ? 'صورة الأشعة كاملة' : 'Full imaging preview')} width="1200" height="900" />}
             </div>
             <div className="iv-preview-details">
               <div className="iv-preview-title">

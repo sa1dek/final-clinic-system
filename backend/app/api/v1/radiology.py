@@ -1,4 +1,3 @@
-import shutil
 import os
 from fastapi import APIRouter, Depends, status, Form, File, UploadFile, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,8 +11,10 @@ from app.models.patient import Patient
 from app.models.user import User
 from app.schemas.radiology import RadiologyCreate, RadiologyResponse
 from app.api.deps import require_permission
+from app.config.storage import build_upload_path, save_upload
 
 router = APIRouter()
+MAX_RADIOLOGY_IMAGE_SIZE = 4 * 1024 * 1024
 
 
 @router.get("/", response_model=List[RadiologyResponse])
@@ -83,13 +84,12 @@ async def create_radiology(
         file_extension = os.path.splitext(file.filename or "image")[1].lower()
         if file_extension not in {".jpg", ".jpeg", ".png", ".webp", ".gif"}:
             raise HTTPException(status_code=400, detail="Unsupported image format")
-        unique_filename = f"{uuid.uuid4()}.{file_extension}"
-        file_location = f"uploads/{unique_filename}"
-
-        with open(file_location, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
-
-        image_url = f"/uploads/{unique_filename}"
+        image_bytes = await file.read(MAX_RADIOLOGY_IMAGE_SIZE + 1)
+        if len(image_bytes) > MAX_RADIOLOGY_IMAGE_SIZE:
+            raise HTTPException(status_code=413, detail="Imaging image must be 4 MB or smaller")
+        unique_filename = f"{uuid.uuid4()}{file_extension}"
+        upload_path = build_upload_path(current_user.tenant_id, unique_filename)
+        image_url = await save_upload(upload_path, image_bytes, file.content_type)
 
     new_record = Radiology(
         patient_id=patient_id,

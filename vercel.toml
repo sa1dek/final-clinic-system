@@ -1,0 +1,18 @@
+[services.web]
+root = "./"
+
+[services.api]
+root = "backend/"
+entrypoint = "app.main:app"
+
+[[rewrites]]
+source = "/api/(.*)"
+destination = { service = "api" }
+
+[[rewrites]]
+source = "/uploads/(.*)"
+destination = { service = "api" }
+
+[[rewrites]]
+source = "/(.*)"
+destination = { service = "web" }

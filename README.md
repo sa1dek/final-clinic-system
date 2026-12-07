@@ -96,3 +96,21 @@ To run the full stack with Docker, copy `.env.example` to `.env` only if you do 
 - On Android / Chrome: use the browser's **Install app** option when available.
 - On iPhone / iPad: tap **Share** in Safari and select **Add to Home Screen**.
 - The app shell is cached for faster startup. Patient and clinic data still requires the backend connection.
+
+## ☁️ Vercel Preview Deployment
+
+The repository is configured for Vercel Services: the Vite web app and FastAPI API deploy together from the repository, with `/api/*` and `/uploads/*` routed to FastAPI. The desktop/local PostgreSQL URL (`127.0.0.1`) cannot be used by a cloud deployment.
+
+1. Import `sa1dek/final-clinic-system` in Vercel and keep the repository root as the project root.
+2. Create a PostgreSQL database using the free Neon integration and connect it to the Vercel project.
+3. Set these environment variables for Preview and Production:
+   - `DATABASE_URL`: Neon PostgreSQL connection string (the app converts standard `postgresql://` URLs to asyncpg and applies TLS options).
+   - `JWT_SECRET`: a unique random secret of at least 32 characters.
+   - `GROQ_API_KEY`: optional; needed only for the AI assistant.
+4. Create and connect a **private** Vercel Blob store to the project so Vercel exposes its Blob credentials. Uploaded radiology images and avatars are stored privately and served through authenticated, tenant-scoped routes.
+5. Initialize the empty hosted database once with `python -m app.database.init_db` from the backend service environment, then create the first clinic account through the app's signup flow.
+6. Deploy and open the generated `*.vercel.app` URL. Verify `/api/v1/health` reports both the API and database as healthy.
+
+The existing local PostgreSQL service was stopped when this setup was prepared, so no local database records or patient images were copied to cloud storage. Existing local accounts therefore are not present in a new Neon database; use the signup flow for the demo account, or arrange a separate reviewed migration before copying any patient information.
+
+Vercel Hobby is free for personal/non-commercial projects and is suitable for an academic preview. It is not the appropriate plan for operating a commercial clinic. Image uploads through the API are limited to 4 MB to fit Vercel Function request limits; larger medical images require a direct multipart upload flow.

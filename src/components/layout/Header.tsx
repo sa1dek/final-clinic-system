@@ -1,6 +1,7 @@
 import React from "react";
 import { useApp } from "../../context/AppContext";
 import { Globe, Moon, Sun, Menu } from "lucide-react";
+import { AuthenticatedImage } from "../common/AuthenticatedImage";
 import "./Header.css";
 
 interface HeaderProps {
@@ -42,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, isMenuOpen }) => {
         </div>
 
         {currentUser?.avatar_url ? (
-          <img
+          <AuthenticatedImage
             src={currentUser.avatar_url}
             alt=""
             className="header-avatar-img"

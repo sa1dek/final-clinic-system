@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useApp } from "../../context/AppContext";
+import { AuthenticatedImage } from "../common/AuthenticatedImage";
 import apiClient from "../../api/client";
 import {
   ArrowRight,
@@ -316,7 +317,7 @@ export const PatientDetailView: React.FC = () => {
                           </h4>
                           <p>{item.data.findings || "لا توجد نتائج مسجلة."}</p>
                           {item.data.image_url && (
-                            <img
+                            <AuthenticatedImage
                               src={item.data.image_url}
                               alt="Radiology"
                               style={{
@@ -395,7 +396,7 @@ export const PatientDetailView: React.FC = () => {
                 <div className="radiology-card" key={r.id}>
                   <div className="img-placeholder">
                     {r.image_url ? (
-                      <img
+                      <AuthenticatedImage
                         src={r.image_url}
                         alt="Radiology"
                         style={{

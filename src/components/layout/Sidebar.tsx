@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import "./Sidebar.css";
+import { AuthenticatedImage } from "../common/AuthenticatedImage";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -157,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       <div className="sidebar-footer">
         <div className="user-profile">
           {currentUser?.avatar_url ? (
-            <img
+            <AuthenticatedImage
               src={currentUser.avatar_url}
               alt=""
               className="avatar-img"
