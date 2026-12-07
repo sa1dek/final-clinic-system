@@ -1,0 +1,273 @@
+.ai-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.ai-header {
+  margin-bottom: 2rem;
+}
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text-primary);
+  font-size: 1.8rem;
+}
+.page-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.ai-layout {
+  display: grid;
+  grid-template-columns: 450px minmax(0, 1fr); /* Fixes overflow */
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Form Section */
+.ai-form-section {
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+.ai-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+/* New Grid layout for the 3 inputs at the top */
+.form-row.three-cols {
+  display: grid;
+  grid-template-columns: 1fr 80px 100px;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0; /* Prevents flex overflow */
+}
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-primary);
+}
+
+/* Results Section */
+.ai-results-section {
+  min-height: 400px;
+  min-width: 0;
+}
+.ai-results-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-result-card {
+  background: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  overflow-wrap: break-word;
+}
+.ai-result-card h4 {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ai-result-card p {
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.red-flag-card {
+  border-color: rgba(229, 62, 62, 0.5);
+  background: rgba(229, 62, 62, 0.05);
+}
+.red-flag-card h4 {
+  color: #e53e3e;
+  border-bottom-color: rgba(229, 62, 62, 0.3);
+}
+
+.ai-disclaimer {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.ai-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 400px;
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  gap: 1rem;
+  border-style: dashed;
+}
+
+@media (max-width: 1024px) {
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+  .form-row.three-cols {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Action Bar for Print & WhatsApp */
+.ai-actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.print-only-header {
+  display: none; /* Hidden on screen */
+}
+
+/* =========================================
+   PRINT STYLES (Clean Medical Report)
+   ========================================= */
+@media print {
+  /* Hide sidebar, header, form, and buttons */
+  .no-print,
+  .sidebar,
+  .app-header,
+  .ai-form-section,
+  .ai-header,
+  .ai-actions-bar {
+    display: none !important;
+  }
+
+  /* Reset layout for printing */
+  body,
+  .app-layout,
+  .app-main,
+  .page-content,
+  .ai-container,
+  .ai-layout {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .ai-results-section {
+    width: 100% !important;
+  }
+  .ai-results-grid {
+    display: block !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .print-only-header h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  /* Make cards clean for paper */
+  .ai-result-card {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #ccc !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 1rem 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .ai-result-card h4 {
+    color: black !important;
+    font-size: 16px !important;
+    border-bottom: none !important;
+  }
+  .ai-result-card p {
+    color: #333 !important;
+    font-size: 14px !important;
+  }
+
+  .red-flag-card {
+    border: 1px solid #e53e3e !important;
+    padding: 1rem !important;
+    margin-top: 1rem;
+  }
+  .red-flag-card h4 {
+    color: #e53e3e !important;
+  }
+  .red-flag-card p {
+    color: #e53e3e !important;
+  }
+
+  .ai-disclaimer {
+    color: #666 !important;
+    margin-top: 2rem;
+    border-top: 1px dashed #ccc;
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ai-actions-bar {
+    flex-direction: column;
+  }
+  .ai-actions-bar button {
+    width: 100%;
+    justify-content: center;
+  }
+  .ai-form .form-row.three-cols {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: orthosaas-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ortho_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ortho_secret_password}
+      POSTGRES_DB: ${POSTGRES_DB:-orthosaas_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ortho_admin} -d ${POSTGRES_DB:-orthosaas_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: orthosaas-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    container_name: orthosaas-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ortho_admin}:${POSTGRES_PASSWORD:-ortho_secret_password}@db:5432/${POSTGRES_DB:-orthosaas_db}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
+    volumes:
+      - backend_uploads:/app/backend/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  backend_uploads:

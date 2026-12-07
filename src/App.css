@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+  font-family: "Cairo", "Inter", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.app-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  min-width: 0; /* CRITICAL: Fixes content squishing/overlap */
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.page-content {
+  padding: clamp(1rem, 2vw, 1.75rem);
+  flex: 1;
+  min-width: 0;
+}
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+/* Sidebar Overlay (Background dark effect) */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 999; /* Below Sidebar, above everything else */
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+@media (max-width: 768px) {
+  .app-main { width: 100%; }
+}

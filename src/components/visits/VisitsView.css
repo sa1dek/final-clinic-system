@@ -1,0 +1,245 @@
+.visits-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.visits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.visits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 360px));
+  gap: 1rem;
+  align-items: stretch;
+  align-content: start;
+  grid-auto-rows: 520px;
+}
+.visits-list-empty { grid-auto-rows: auto; }
+.empty-state-card {
+  background: var(--color-surface);
+  padding: 4rem;
+  border-radius: 12px;
+  border: 1px dashed var(--color-border);
+  text-align: center;
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.visit-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border); 
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.visit-card.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.visit-card-header {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.75rem;
+  flex: 0 0 136px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.patient-name-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.patient-info h3 {
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.patient-code {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.visit-meta {
+  display: flex;
+  gap: 0.45rem 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.visit-date {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+.visit-cost {
+  color: var(--color-primary);
+  font-weight: bold;
+  font-size: 1rem;
+}
+.visit-status { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.status-scheduled { background: var(--color-hover); color: var(--color-primary); }
+.status-waiting { background: color-mix(in srgb, var(--color-info) 15%, transparent); color: var(--color-info); }
+.status-in_progress { background: color-mix(in srgb, var(--color-primary) 18%, transparent); color: var(--color-primary); }
+.status-completed { background: color-mix(in srgb, var(--color-success) 15%, transparent); color: var(--color-success); }
+.status-cancelled { background: color-mix(in srgb, var(--color-danger) 15%, transparent); color: var(--color-danger); }
+
+.visit-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.visit-payment-summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface-solid); color: var(--color-text-secondary); font-size: 0.82rem; }
+.visit-card-actions { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.visit-card-actions label, .visit-payment-form label { display: grid; gap: 0.35rem; color: var(--color-text-secondary); font-size: 0.8rem; }
+.visit-card-actions select, .visit-payment-form input { min-height: 40px; padding: 0.45rem 0.65rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-input); color: var(--color-text-primary); font: inherit; }
+.visit-payment-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 0.65rem; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: 10px; }
+.section-label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+.section-text {
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  background: var(--color-background);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+.btn-danger-outline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #e53e3e;
+  border: 1px solid #fc8181;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn-danger-outline:hover {
+  background: rgba(229, 62, 62, 0.1);
+}
+.btn-danger-solid {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn-danger-solid:hover {
+  background: #c53030;
+}
+.btn-danger-solid:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selection-toolbar {
+  background: var(--color-background);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-border);
+}
+.select-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+}
+.selection-count {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+.visit-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .visits-container { padding: 0.75rem; }
+  .visits-header { flex-direction: column; gap: 1rem; }
+  .visits-header .header-actions { width: 100%; flex-wrap: wrap; }
+  .visit-card-header { flex-basis: 146px; padding: 1rem; }
+  .visit-card { height: 540px; }
+  .visits-list:not(.visits-list-empty) { grid-auto-rows: 540px; grid-template-columns: minmax(0, 360px); }
+  .visit-meta { flex-wrap: wrap; }
+  .visit-card-body { padding: 1rem; }
+  .visit-payment-form { grid-template-columns: minmax(0, 1fr); }
+}

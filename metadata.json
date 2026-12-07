@@ -1,0 +1,8 @@
+{
+  "name": "OrthoSaaS - Orthopedic Clinic Management",
+  "description": "Multi-tenant orthopedic clinic SaaS with Arabic/English bilingual support, mobile-first doctor clinical workflow, electronic medical records, X-ray imaging, surgery tracking, and AI-powered orthopedic clinical assistant.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,196 @@
+.sidebar {
+  width: 260px;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  flex-shrink: 0; /* Prevents sidebar from squishing */
+}
+
+/* Sidebar Header */
+.sidebar-brand {
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+}
+.system-logo {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0;
+}
+.system-sub {
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+.mobile-close-btn {
+  display: none;
+  min-width: 40px;
+  min-height: 40px;
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sidebar Menu & Hide Scrollbar */
+.sidebar-menu {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  /* Hide native scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.sidebar-menu::-webkit-scrollbar {
+  display: none;
+} /* Chrome/Safari */
+
+.menu-group {
+  margin-bottom: 1.5rem;
+}
+.menu-label {
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+  padding-right: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Nav Items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+  text-align: right;
+}
+.nav-item:hover {
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+.nav-item.active {
+  background: var(--color-primary);
+  color: #fafafa;
+  font-weight: bold;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-primary);
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary);
+  color: #fafafa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.user-details {
+  flex: 1;
+  overflow: hidden;
+}
+.user-name {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.user-role {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 42px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0.45rem 0.75rem;
+  font: inherit;
+  transition: color 160ms ease;
+}
+.logout-btn:hover {
+  color: #e53e3e;
+  border-color: color-mix(in srgb, #e53e3e 45%, var(--color-border));
+}
+
+/* =========================================
+   MOBILE DRAWER (Slide in/out fixed logic)
+   ========================================= */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: min(88vw, 300px);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+    background: var(--color-surface-solid);
+    transform: translateX(105%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-close-btn {
+    display: inline-flex;
+  }
+}

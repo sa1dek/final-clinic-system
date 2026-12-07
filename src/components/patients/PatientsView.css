@@ -1,0 +1,137 @@
+.patients-container {
+  padding: 2rem;
+}
+.patients-print-view { display: none; }
+.patients-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.page-title {
+  color: var(--color-text-primary);
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+.page-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.patients-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  background: var(--color-background);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+.search-bar input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.table-card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.patients-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.patients-table th {
+  background: var(--color-background);
+  padding: 1rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.patients-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  vertical-align: middle;
+  color: var(--color-text-primary);
+}
+.text-teal {
+  color: var(--color-primary);
+}
+.font-bold {
+  font-weight: bold;
+}
+.patient-name {
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
+.badge-warning {
+  background: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+.table-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  padding: 0.25rem;
+  transition: color 160ms ease;
+}
+.icon-btn:hover {
+  color: var(--color-primary);
+}
+.text-red:hover {
+  color: #e53e3e;
+}
+.text-center {
+  text-align: center;
+}
+
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .patients-print-view, .patients-print-view * { visibility: visible !important; }
+  .patients-print-view { display: block !important; position: absolute; inset: 0; width: 100%; color: #111; background: #fff; font: 9pt/1.35 Arial, sans-serif; }
+  .patients-print-view h1 { margin: 0 0 4mm; font-size: 18pt; }
+  .patients-print-view > p { margin: 0 0 4mm; }
+  .patients-print-view table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .patients-print-view thead { display: table-header-group; }
+  .patients-print-view tfoot { display: table-footer-group; }
+  .patients-print-view th, .patients-print-view td { border: 1px solid #777; padding: 2mm; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+  .patients-print-view th { background: #e9efef !important; color: #111 !important; print-color-adjust: exact; }
+  .patients-print-view tr { break-inside: avoid; }
+  .patients-print-view td, .patients-print-view th { break-inside: avoid; }
+  .patients-print-view pre { margin: 0; white-space: pre-wrap; font: inherit; }
+}

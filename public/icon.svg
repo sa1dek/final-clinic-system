@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#063154"/>
+  <circle cx="256" cy="256" r="192" fill="#025F67" fill-opacity="0.3"/>
+  <path d="M256 96V416" stroke="#2F9D94" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="256" cy="144" r="28" fill="#2F9D94"/>
+  <circle cx="256" cy="256" r="32" fill="#2F9D94"/>
+  <circle cx="256" cy="368" r="28" fill="#2F9D94"/>
+  <!-- Lateral joint stabilizers / vertebral arches -->
+  <path d="M176 184C176 184 212 168 256 168C300 168 336 184 336 184" stroke="#F7F6F2" stroke-width="20" stroke-linecap="round"/>
+  <path d="M144 256C144 256 196 236 256 236C316 236 368 256 368 256" stroke="#F7F6F2" stroke-width="24" stroke-linecap="round"/>
+  <path d="M176 328C176 328 212 344 256 344C300 344 336 328 336 328" stroke="#F7F6F2" stroke-width="20" stroke-linecap="round"/>
+  <!-- Subtle orthopedic cross accent -->
+  <path d="M380 120H420M400 100V140" stroke="#2F9D94" stroke-width="12" stroke-linecap="round"/>
+</svg>
